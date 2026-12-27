@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice · Smart Yoga Mat</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='7' y='2' width='18' height='28' rx='3' fill='%23340C1C'/><circle cx='16' cy='16' r='5' fill='%23F49A84'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+<header class="bar"><a class="brand" href="index.html">Smart Yoga Mat</a>
+  <nav id="tabs"><a href="#practice">Practice</a><a href="#dashboard">Dashboard</a><a href="#breathe">Breathe</a><a href="#mat">Mat setup</a></nav>
+  <button class="btn quiet small" id="account" type="button">Guest</button></header>
+<p id="fileWarning" class="banner" hidden>Open this through a web address, not by double-clicking the file. Run <code>npx serve</code> in this folder, or use the GitHub Pages link.</p>
+<main>
+<section id="view-practice" class="view practice">
+  <div class="stage"><canvas id="matCanvas" tabindex="0" role="application" aria-label="Yoga mat from above. With the simulated mat, press it or use the arrow keys to move the weight."></canvas>
+    <span class="edge top">Front</span><span class="edge bottom">Back</span>
+    <div class="corner fl"><b data-z="0">0%</b></div><div class="corner fr"><b data-z="1">0%</b></div><div class="corner bl"><b data-z="2">0%</b></div><div class="corner br"><b data-z="3">0%</b></div></div>
+  <div class="coach">
+    <div class="seg" role="radiogroup" aria-label="Pose" id="posePick"></div>
+    <p class="how" id="how"></p>
+    <div class="seg slim" role="radiogroup" aria-label="Standing leg" id="sidePick"><label><input type="radio" name="side" value="left" checked><span>Stand on left</span></label><label><input type="radio" name="side" value="right"><span>Stand on right</span></label></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="clock"><output id="clock">30</output><span id="clockLabel">second hold</span></div>
+    <div class="track"><i id="track"></i></div>
+    <div class="acts"><button class="btn" id="main" type="button">Calibrate mat</button><button class="btn quiet" id="second" type="button" hidden>Cancel</button></div>
+    <p class="note" id="sourceNote"></p>
+    <dl class="result" id="result" hidden></dl>
+  </div>
+  <div class="camera"><div class="cam-frame" id="camFrame"><video id="video" playsinline muted></video><canvas id="skeleton"></canvas>
+      <div class="cam-off" id="camOff"><p>Turn on the camera to check your posture as well.</p><button class="btn quiet" id="camOn" type="button">Turn on camera</button><p class="note">Video stays on this device.</p></div></div>
+    <div class="cam-line" id="camLine" hidden><p id="camSay"></p><button class="link" id="camStop" type="button">Turn off</button></div></div>
+</section>
+
+<section id="view-dashboard" class="view" hidden>
+  <div class="head"><h1>Your progress</h1><div class="filters"><label>Show<select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label>
+    <label>Pose<select id="poseFilter"><option value="">All poses</option></select></label></div></div>
+  <p class="banner" id="sampleBanner" hidden><span>This includes example sessions.</span><button class="link" id="clearSamples" type="button">Remove examples</button></p>
+  <div id="empty" class="empty" hidden><h2 id="emptyTitle">No sessions yet</h2><p id="emptyText"></p><p class="acts"><a class="btn" href="#practice">Start a hold</a><button class="btn quiet" id="addSamples" type="button">Show example data</button></p></div>
+  <div id="board"><p class="headline" id="headline"></p>
+    <div class="main-row"><figure class="panel"><figcaption>Stability by session<span>Higher means your balance point moved less</span></figcaption><div class="chart" id="cStability"></div></figure>
+      <aside class="panel detail" id="detail"></aside></div>
+    <div class="two"><figure class="panel"><figcaption>Lean in Mountain pose<span>Share of weight on the heavier side</span></figcaption><div class="chart" id="cLean"></div></figure>
+      <figure class="panel"><figcaption>Minutes per day<span>Holds and breathing together</span></figcaption><div class="chart" id="cMinutes"></div></figure></div>
+    <div class="table-wrap"><table><caption>Sessions</caption><thead><tr><th>Date</th><th>Activity</th><th class="n">Held</th><th class="n">Stability</th><th class="n">Balance</th><th class="n">Posture</th><th class="n">Overall</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button class="btn quiet" id="more" type="button">Show all sessions</button></div>
+</section>
+
+<section id="view-breathe" class="view breathe" hidden>
+  <div class="breath"><i id="rings"></i><p id="breathWord">Ready</p></div>
+  <div><h1>Breathe</h1><p>In for 4 seconds, hold for 4, out for 6. If holding feels uncomfortable, breathe normally.</p>
+    <div class="seg slim" role="radiogroup" aria-label="Length" id="breathLen"><label><input type="radio" name="len" value="60" checked><span>1 minute</span></label><label><input type="radio" name="len" value="180"><span>3 minutes</span></label><label><input type="radio" name="len" value="300"><span>5 minutes</span></label></div>
+    <p class="acts"><button class="btn" id="breathGo" type="button">Begin</button><output id="breathLeft"></output></p><p class="note" id="breathNote" role="status"></p></div>
+</section>
+
+<section id="view-mat" class="view" hidden>
+  <div class="head"><h1>Mat setup</h1></div>
+  <div class="two setup"><div class="panel"><h2>Connection</h2><p id="connText"></p><p class="acts"><button class="btn" id="connect" type="button">Connect Arduino</button><button class="btn quiet" id="recal" type="button">Calibrate</button></p><p class="note" id="connNote" role="status"></p></div>
+    <div class="panel"><h2>Live sensor values</h2><table class="live"><thead><tr><th>Zone</th><th>Pin</th><th class="n">Reading</th><th class="n">When empty</th><th class="n">Weight</th></tr></thead><tbody id="live"></tbody></table></div></div>
+</section>
+</main>
+<dialog id="login" aria-labelledby="loginTitle"><form id="loginForm"><h2 id="loginTitle">Sign in</h2><p id="loginText">Your sessions will be saved to your account.</p>
+  <div id="loginFields"><button class="btn quiet wide" type="button" id="google">Continue with Google</button>
+  <label>Email<input type="email" id="email" autocomplete="email" required></label><label>Password<input type="password" id="pass" autocomplete="current-password" minlength="6" required></label>
+  <p class="err" id="loginErr" role="alert"></p><button class="btn wide" type="submit" id="submitLogin">Sign in</button><button class="link" type="button" id="swap">Create an account</button></div>
+  <button class="link" type="button" id="closeLogin">Close</button></form></dialog>
+<div id="toast" role="status"></div>
+<script>if (location.protocol === "file:") document.getElementById("fileWarning").hidden = false;</script>
+<script type="module" src="js/app.js"></script>
+</body></html>

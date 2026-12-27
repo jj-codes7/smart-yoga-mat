@@ -1,0 +1,1 @@
+{ "name": "smart-yoga-mat", "private": true, "type": "module", "scripts": { "start": "npx serve .", "test": "node --test \"tests/*.test.mjs\"" } }
