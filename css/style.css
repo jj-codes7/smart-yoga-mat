@@ -71,3 +71,10 @@ dialog { border: 0; border-radius: 16px; padding: 1.8rem; width: min(400px, calc
 .hero .note { color: #F3CFC6; padding: 0 var(--pad) 1.4rem; }
 /* Practice: the mat runs to the edge of the window */
 @media (min-width: 1081px) { .app .practice { margin: 0 0 -4rem calc(var(--pad) * -1); grid-template-columns: minmax(300px, .95fr) minmax(320px, 1fr) minmax(300px, 1.05fr); } .stage { border-radius: 0 18px 0 0; } .stage canvas { height: calc(100vh - 78px); min-height: 560px; max-height: 940px; } .practice .coach, .practice .camera { padding: 1rem 0 2.5rem; } .stage .corner b { font-size: 1.7rem; } }
+/* Polish */
+.panel, .table-wrap { box-shadow: 0 1px 2px #340c1c14, 0 10px 28px #340c1c12; }
+.say { border-radius: 14px; padding: 1rem 1.2rem; background: #FFF0DB; transition: background-color .3s; }
+.say.good { background: #DDF3EA; }
+.result div { background: #fff; border-radius: 12px; padding: .8rem 1rem; }
+#status li::before { content: "→ "; color: var(--mat2); font-weight: 700; }
+#status .status > div:first-child li::before { content: "✓ "; color: var(--good); }
